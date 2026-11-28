@@ -14,22 +14,13 @@
 
 ![Architecture Diagram](./docs/architecture.png.png)
 
-## What I Built / Key Features
+# 🚀 Ultimate DevOps Project — OpenTelemetry Astronomy Shop on AWS EKS
 
-Below is everything I implemented end-to-end:
+An end-to-end cloud-native DevOps implementation of the **OpenTelemetry Demo (Astronomy Shop)** — a microservice-based distributed e-commerce application deployed on **AWS EKS** using **Terraform**, **GitHub Actions CI/CD**, **ArgoCD (GitOps)**, and full **OpenTelemetry observability**.
 
+> 🎓 This project was inspired by and forked from [iam-veeramalla/ultimate-devops-project-demo](https://github.com/iam-veeramalla/ultimate-devops-project-demo), which itself is a fork of the official [OpenTelemetry Demo](https://github.com/open-telemetry/opentelemetry-demo).
 
-### Infrastructure & AWS Setup
-- Designed and created IAM users and IAM roles with least privilege
-- Launched and configured EC2 instances
-- Created and hardened Security Groups with proper inbound/outbound rules
-- Fully automated infrastructure using Terraform:
-  - VPC, Subnets, Internet Gateway, NAT Gateway
-  - EKS Cluster with managed node groups
-  - IAM roles for EKS, nodes, and service accounts
-  - Route53 hosted zone and DNS records
-  - Remote backend (S3 + DynamoDB) for Terraform state with state locking
-
+---
 ### Containerization & Local Development
 - Containerized all microservices using Docker
 - Created multi-service `docker-compose.yml` for local development and testing
