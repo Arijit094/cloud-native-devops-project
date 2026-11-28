@@ -6,15 +6,28 @@ An end-to-end cloud-native DevOps implementation of the **OpenTelemetry Demo (As
 
 ---
 
-## Architecture
+## 🏗️ Architecture
 
+The application follows a **microservices architecture** with the following key components:
 ![Architecture Diagram](./docs/architecture.png.png)
 
-# 🚀 Ultimate DevOps Project — OpenTelemetry Astronomy Shop on AWS EKS
+Internet → Frontend Proxy (Kong) → Frontend → {Checkout, Cart, Currency, Product Catalog, Recommendation, Shipping, Email, Fraud Detection, Ad, Image Provider, Kafka, Accounting, Payment, Quote, Flagd, Chatbot, Agent, MCP, Load Generator}
 
-An end-to-end cloud-native DevOps implementation of the **OpenTelemetry Demo (Astronomy Shop)** — a microservice-based distributed e-commerce application deployed on **AWS EKS** using **Terraform**, **GitHub Actions CI/CD**, **ArgoCD (GitOps)**, and full **OpenTelemetry observability**.
 
-> 🎓 This project was inspired by and forked from [iam-veeramalla/ultimate-devops-project-demo](https://github.com/iam-veeramalla/ultimate-devops-project-demo), which itself is a fork of the official [OpenTelemetry Demo](https://github.com/open-telemetry/opentelemetry-demo).
+Each microservice communicates via **HTTP** or **gRPC**, with **Kafka** handling asynchronous messaging and **OpenTelemetry** providing end-to-end observability.
+
+## 📖 About This Project
+
+This project demonstrates a **real-world microservices architecture** with complete observability, automated infrastructure provisioning, CI/CD pipelines, and GitOps-based deployment. It was built to showcase mastery of modern DevOps practices, cloud infrastructure, and observability tooling.
+
+### 🎯 Objectives
+
+- Containerize and deploy a polyglot microservices-based e-commerce application
+- Automate infrastructure provisioning using IaC (Terraform)
+- Implement CI/CD pipelines with GitHub Actions
+- Deploy and manage applications using GitOps (ArgoCD)
+- Enable distributed tracing, metrics, and logging with OpenTelemetry
+- Expose the application via a custom domain using AWS Route53 & ALB
 
 ---
 ### Containerization & Local Development
