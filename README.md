@@ -54,7 +54,59 @@ This project demonstrates a **real-world microservices architecture** with compl
 
 ## 📂 Project Structure
 
-project-01/ ├── src/ # Microservice source code │ ├── product-catalog/ # Go │ ├── ad/ # Java │ ├── recommendation/ # Python │ └── ... # Other services ├── kubernetes/ # K8s manifests │ ├── accounting/ │ ├── ad/ │ ├── cart/ │ ├── checkout/ │ ├── currency/ │ ├── email/ │ ├── flagd/ │ ├── fraud-detection/ │ ├── frontend/ │ ├── frontend-proxy/ │ ├── grafana/ │ ├── image-provider/ │ ├── jaeger/ │ ├── kafka/ │ ├── load-generator/ │ ├── payment/ │ ├── productcatalog/ │ ├── quote/ │ ├── recommendation/ │ ├── shipping/ │ └── valkey/ ├── Terraform EKS + VPC/ # Terraform infrastructure │ ├── modules/ │ │ ├── EKS/ │ │ └── vpc/ │ ├── backend/ │ └── .terraform/ ├── docs/ │ └── screenshots/ # Architecture & setup screenshots └── .github/workflows/ └── ci.yaml # GitHub Actions CI pipelines
+project-01/
+│
+├── 📁 src/                        # Source code for all microservices
+│   ├── product-catalog/           # Go — Product Catalog Service
+│   ├── ad/                        # Java — Ad Service
+│   ├── recommendation/            # Python — Recommendation Service
+│   └── ...                        # Other services (checkout, cart, currency, etc.)
+│
+├── 📁 kubernetes/                 # Kubernetes manifests per service
+│   ├── accounting/                # deploy.yaml + svc.yaml
+│   ├── ad/
+│   ├── cart/
+│   ├── checkout/
+│   ├── currency/
+│   ├── email/
+│   ├── flagd/
+│   ├── fraud-detection/
+│   ├── frontend/
+│   ├── frontend-proxy/            # deploy.yaml + svc.yaml + ingress.yaml
+│   ├── grafana/
+│   ├── image-provider/
+│   ├── jaeger/
+│   ├── kafka/
+│   ├── load-generator/
+│   ├── payment/
+│   ├── productcatalog/
+│   ├── quote/
+│   ├── recommendation/
+│   ├── shipping/
+│   └── valkey/
+│
+├── 📁 Terraform EKS + VPC/        # Infrastructure as Code (Terraform)
+│   ├── modules/
+│   │   ├── EKS/                   # main.tf / outputs. tf / variables.tf
+│   │   └── vpc/                   # main.tf / outputs.tf / variables.tf
+│   ├── backend/                   # S3 remote state backend config
+│   ├── main.tf                    # Root module entry point
+│   ├── outputs.tf
+│   ├── variables.tf
+│   └── terraform.tfstate          # State file (local or S3-backed)
+│
+├── 📁 .github/workflows/
+│   └── ci.yaml                    # GitHub Actions CI pipeline
+│
+├── 📁 docs/screenshots/           # Architecture diagrams & screenshots
+│   ├── grafana/
+│   └── jaeger/
+│
+├── 📄 docker-compose.yml          # Local dev environment
+├── 📄 Makefile                    # Common commands
+├── 📄 README.md                   # Project documentation
+├── 📄 LICENSE                     # Apache 2.0
+└── 📄 .env                        # Environment variables
   
 ## 🚦 What I Built
 
