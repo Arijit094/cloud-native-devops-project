@@ -30,11 +30,6 @@ This project demonstrates a **real-world microservices architecture** with compl
 - Expose the application via a custom domain using AWS Route53 & ALB
 
 ---
-### Containerization & Local Development
-- Containerized all microservices using Docker
-- Created multi-service `docker-compose.yml` for local development and testing
-- Built and ran the complete application locally using Docker Compose
-- Verified all services and inter-service communication locally
 
 ## 🛠️ Tech Stack
 
@@ -167,6 +162,12 @@ jobs:
   docker         → Build & push Docker image to registry
   updatek8s      → Update image tag in k8s deploy.yaml & auto-push
 The pipeline ensures every merge to main triggers a build, test, quality check, containerization, and Kubernetes manifest update — enabling seamless deployment.
+
+
+```
+
+
+
 
 
 
