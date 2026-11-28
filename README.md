@@ -56,83 +56,64 @@ This project demonstrates a **real-world microservices architecture** with compl
 
 project-01/ ├── src/ # Microservice source code │ ├── product-catalog/ # Go │ ├── ad/ # Java │ ├── recommendation/ # Python │ └── ... # Other services ├── kubernetes/ # K8s manifests │ ├── accounting/ │ ├── ad/ │ ├── cart/ │ ├── checkout/ │ ├── currency/ │ ├── email/ │ ├── flagd/ │ ├── fraud-detection/ │ ├── frontend/ │ ├── frontend-proxy/ │ ├── grafana/ │ ├── image-provider/ │ ├── jaeger/ │ ├── kafka/ │ ├── load-generator/ │ ├── payment/ │ ├── productcatalog/ │ ├── quote/ │ ├── recommendation/ │ ├── shipping/ │ └── valkey/ ├── Terraform EKS + VPC/ # Terraform infrastructure │ ├── modules/ │ │ ├── EKS/ │ │ └── vpc/ │ ├── backend/ │ └── .terraform/ ├── docs/ │ └── screenshots/ # Architecture & setup screenshots └── .github/workflows/ └── ci.yaml # GitHub Actions CI pipelines
   
-## Tech Stack
+## 🚦 What I Built
 
-| Category                   | Technologies                                      |
-|----------------------------|---------------------------------------------------|
-| **Cloud Provider**         | AWS (EKS, EC2, IAM, VPC, Route53, S3, DynamoDB)   |
-| **Infrastructure as Code** | Terraform                                         |
-| **Containerization**       | Docker, Docker Compose                            |
-| **Orchestration**          | Kubernetes (EKS)                                  |
-| **Ingress**                | AWS Load Balancer Controller                      |
-| **GitOps**                 | ArgoCD                                            |
-| **CI/CD**                  | GitHub Actions                                    |
-| **Observability**          | OpenTelemetry, Prometheus, Grafana, Jaeger        |
+### 1. AWS Infrastructure Setup
+- Created **IAM user** with least-privilege permissions for EKS, EC2, VPC, ALB, and Route53
+- Provisioned an **EC2 instance** as the build/deployment server
 
-## End-to-End Flow Diagram
+### 2. Toolchain Installation
+- Installed and configured **Docker**, **Kubernetes (kubectl)**, and **Terraform** on the EC2 instance
 
+### 3. Microservices Selection & Containerization
+Selected and containerized **3 core microservices**:
 
-  Developer → GitHub → GitHub Actions (CI) → ArgoCD (GitOps) → EKS Cluster 
-  
-                            ↓
-                            
-                 Terraform (Infrastructure)
-                 
-                            ↓
-                            
-           VPC + EKS + IAM + Route53 + Ingress
-           
-                            ↓
-                            
-          Microservices + Observability Stack
-       (OpenTelemetry → Prometheus + Grafana + Jaeger)
+| Microservice | Language | Docker Image |
+|---|---|---|
+| **Product Catalog** | Go (Golang) | `arijit094/product-catalog` |
+| **Ad Service** | Java | `arijit094/ad` |
+| **Recommendation** | Python | `arijit094/recommendation` |
 
+Images pushed to **Docker Hub Registry**
 
+### 4. Infrastructure as Code (Terraform)
+Built modular Terraform code to provision:
+- **VPC** with public and private subnets
+- **EKS Cluster** with managed node groups
+- **IAM Roles & Policies** for cluster and node access
+- **AWS Load Balancer Controller** for ALB provisioning
 
-## Deployment Guide
+### 5. Kubernetes Deployment
+- Created **ServiceAccounts**, **Deployments**, and **Services** for each microservice
+- Configured **Ingress Controller** (ALB) with **Ingress resources**
+- Mapped a **custom domain** via **AWS Route53** for public access
+- Application accessible via browser using the custom domain
 
-This section explains how to deploy the complete project from scratch.
+### 6. CI/CD Pipeline (GitHub Actions)
+Implemented an automated CI pipeline for the **Product Catalog Service**:
 
-### 1. Prerequisites
-
-Make sure you have the following tools installed:
-
-- AWS CLI (configured with appropriate credentials)
-- Terraform >= 1.5
-- kubectl
-- Docker & Docker Compose
-- Helm
-- Git
-
-### 2. Clone the Repository
+Code Push → PR → Build → Unit Tests → Code Quality (golangci-lint) → Docker Build & Push → Update K8s Manifest → Auto Commit & Push
 
 
-git clone https://github.com/Arijit094/cloud-native-devops-project.git
-cd cloud-native-devops-project
+### 7. GitOps Deployment (ArgoCD)
+- Installed and configured **ArgoCD** on the EKS cluster
+- Connected ArgoCD to the GitHub repository
+- Applications auto-synchronize on manifest changes
 
-### 3. Local Development (Docker Compose)
-Spin up the local containerized environment to test changes locally:
+---
 
-  # Build and start services in detached mode
-  docker compose up -d --build
-  # To stop and remove local containers:
-  docker compose down
-  
-### 4. Infrastructure Provisioning with Terraform
-Navigate to the Terraform directory to provision the required cloud infrastructure:
+## 🔧 CI Pipeline Details
 
-  cd terraform
-  # Initialize directory and plugins
-  terraform init
-  
-  # Review execution plan
-  terraform plan
-  
-  # Apply infrastructure changes
-  terraform apply
-  
-  - Once provisioning is complete, update your local kubeconfig to connect to your EKS cluster:
-aws eks update-kubeconfig --region <your-region> --name <your-cluster-name>
+### GitHub Actions — Product Catalog Service
+
+```yaml
+jobs:
+  build          → Compile Go binary
+  unit-tests     → Run Go test suite
+  code-quality   → golangci-lint static analysis
+  docker         → Build & push Docker image to registry
+  updatek8s      → Update image tag in k8s deploy.yaml & auto-push
+The pipeline ensures every merge to main triggers a build, test, quality check, containerization, and Kubernetes manifest update — enabling seamless deployment.
 
 
 
