@@ -1,12 +1,8 @@
-# Production-Grade OpenTelemetry E-Commerce Platform on AWS EKS
+# 🚀 Ultimate DevOps Project — OpenTelemetry Astronomy Shop on AWS EKS
 
-[![AWS](https://img.shields.io/badge/AWS-EKS-orange)]()
-[![Kubernetes](https://img.shields.io/badge/Kubernetes-1.xx-blue)]()
-[![Terraform](https://img.shields.io/badge/Terraform-1.x-purple)]()
-[![ArgoCD](https://img.shields.io/badge/GitOps-ArgoCD-red)]()
-[![Observability](https://img.shields.io/badge/Observability-OpenTelemetry-blue)]()
+An end-to-end cloud-native DevOps implementation of the **OpenTelemetry Demo (Astronomy Shop)** — a microservice-based distributed e-commerce application deployed on **AWS EKS** using **Terraform**, **GitHub Actions CI/CD**, **ArgoCD (GitOps)**, and full **OpenTelemetry observability**.
 
-> I took the official OpenTelemetry e-commerce demo and transformed it into a complete **production-grade** platform on AWS. 
+> 🎓 This project was inspired by and forked from [iam-veeramalla/ultimate-devops-project-demo](https://github.com/iam-veeramalla/ultimate-devops-project-demo), which itself is a fork of the official [OpenTelemetry Demo](https://github.com/open-telemetry/opentelemetry-demo). 
 
 ---
 
