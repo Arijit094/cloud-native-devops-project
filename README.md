@@ -18,7 +18,7 @@ Each microservice communicates via **HTTP** or **gRPC**, with **Kafka** handling
 
 ## 📖 About This Project
 
-This project demonstrates a **real-world microservices architecture** with complete observability, automated infrastructure provisioning, CI/CD pipelines, and GitOps-based deployment. It was built to showcase mastery of modern DevOps practices, cloud infrastructure, and observability tooling.
+This project demonstrates a **real-world microservices architecture** with complete observability, automated infrastructure provisioning, CI/CD pipelines, and GitOps-based deployment. It showcases mastery of modern DevOps practices, cloud infrastructure, and observability tooling.
 
 ### 🎯 Objectives
 
@@ -36,37 +36,25 @@ This project demonstrates a **real-world microservices architecture** with compl
 - Built and ran the complete application locally using Docker Compose
 - Verified all services and inter-service communication locally
 
-### Kubernetes
-- Wrote production-ready Kubernetes manifests:
-  - Deployments (with resource requests/limits and high availability)
-  - Services
-  - Ingress resources
-  - PersistentVolumes and PersistentVolumeClaims
-  - StorageClass
-- Installed and configured AWS Load Balancer Controller
-- Deployed the entire application on EKS
-- Verified all pods, services, and networking
+## 🛠️ Tech Stack
 
-### Networking & Domain
-- Configured custom domain
-- Set up Route53 records pointing to the EKS Ingress
-- Configured Ingress with the custom domain
+| Category | Tools & Technologies |
+|---|---|
+| **Cloud Provider** | AWS (EKS, EC2, VPC, IAM, Route53, ALB) |
+| **Containerization** | Docker, Docker Hub |
+| **Orchestration** | Kubernetes (EKS) |
+| **Infrastructure as Code** | Terraform (modular approach) |
+| **CI/CD** | GitHub Actions |
+| **GitOps** | ArgoCD |
+| **Observability** | OpenTelemetry, Prometheus, Grafana, Jaeger |
+| **Ingress / Load Balancing** | AWS Load Balancer Controller, ALB Ingress |
+| **DNS** | AWS Route53 (custom domain) |
+| **Microservices Languages** | Go, Java, Python, TypeScript, .NET, PHP, Ruby, Kotlin, Rust, C++, Elixir, Java, JavaScript |
 
-### GitOps & CI/CD
-- Installed and configured ArgoCD
-- Converted the project into a full GitOps model
-- Deployed the entire application using ArgoCD
-- Implemented a CI pipeline using GitHub Actions for microservices
-- Built a complete end-to-end CI/CD pipeline (GitHub Actions → ArgoCD)
 
-### Observability
-- Fully instrumented the application with **OpenTelemetry**
-- Deployed and configured:
-  - OpenTelemetry Collector
-  - Prometheus
-  - Grafana
-  - Jaeger
-- Created dashboards and verified distributed tracing, metrics, and logs
+## 📂 Project Structure
+
+project-01/ ├── src/ # Microservice source code │ ├── product-catalog/ # Go │ ├── ad/ # Java │ ├── recommendation/ # Python │ └── ... # Other services ├── kubernetes/ # K8s manifests │ ├── accounting/ │ ├── ad/ │ ├── cart/ │ ├── checkout/ │ ├── currency/ │ ├── email/ │ ├── flagd/ │ ├── fraud-detection/ │ ├── frontend/ │ ├── frontend-proxy/ │ ├── grafana/ │ ├── image-provider/ │ ├── jaeger/ │ ├── kafka/ │ ├── load-generator/ │ ├── payment/ │ ├── productcatalog/ │ ├── quote/ │ ├── recommendation/ │ ├── shipping/ │ └── valkey/ ├── Terraform EKS + VPC/ # Terraform infrastructure │ ├── modules/ │ │ ├── EKS/ │ │ └── vpc/ │ ├── backend/ │ └── .terraform/ ├── docs/ │ └── screenshots/ # Architecture & setup screenshots └── .github/workflows/ └── ci.yaml # GitHub Actions CI pipelines
   
 ## Tech Stack
 
