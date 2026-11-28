@@ -51,9 +51,9 @@ This project demonstrates a **real-world microservices architecture** with compl
 | **DNS** | AWS Route53 (custom domain) |
 | **Microservices Languages** | Go, Java, Python, TypeScript, .NET, PHP, Ruby, Kotlin, Rust, C++, Elixir, Java, JavaScript |
 
-
 ## 📂 Project Structure
 
+```text
 project-01/
 │
 ├── 📁 src/                        # Source code for all microservices
@@ -87,7 +87,7 @@ project-01/
 │
 ├── 📁 Terraform EKS + VPC/        # Infrastructure as Code (Terraform)
 │   ├── modules/
-│   │   ├── EKS/                   # main.tf / outputs. tf / variables.tf
+│   │   ├── EKS/                   # main.tf / outputs.tf / variables.tf
 │   │   └── vpc/                   # main.tf / outputs.tf / variables.tf
 │   ├── backend/                   # S3 remote state backend config
 │   ├── main.tf                    # Root module entry point
@@ -107,7 +107,8 @@ project-01/
 ├── 📄 README.md                   # Project documentation
 ├── 📄 LICENSE                     # Apache 2.0
 └── 📄 .env                        # Environment variables
-  
+```
+
 ## 🚦 What I Built
 
 ### 1. AWS Infrastructure Setup
